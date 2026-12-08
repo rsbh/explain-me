@@ -1,0 +1,9 @@
+{
+  "name": "explain-me",
+  "displayName": "Explain Me",
+  "description": "Explain data flow, architecture, files, and functions/classes in a codebase.",
+  "author": { "name": "rsbh", "url": "https://rsbh.dev" },
+  "homepage": "https://github.com/rsbh/explain-me",
+  "repository": "https://github.com/rsbh/explain-me",
+  "license": "MIT"
+}

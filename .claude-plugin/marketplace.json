@@ -1,0 +1,15 @@
+{
+  "name": "rsbh",
+  "owner": {
+    "name": "rsbh",
+    "url": "https://rsbh.dev"
+  },
+  "description": "rsbh's Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "explain-me",
+      "source": "./",
+      "description": "Explain data flow, architecture, files, and functions/classes."
+    }
+  ]
+}
