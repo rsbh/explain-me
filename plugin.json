@@ -1,0 +1,5 @@
+{
+  "name": "explain-me",
+  "version": "1.0.0",
+  "description": "Explain data flow, architecture, files, and functions/classes in a codebase."
+}
