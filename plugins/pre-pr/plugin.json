@@ -1,0 +1,5 @@
+{
+  "name": "pre-pr",
+  "version": "1.0.0",
+  "description": "Verify a change before opening a PR: run the backend with a local DB and hit it with curl/grpcurl, drive the frontend in a browser, and cover edge cases, not just the happy path."
+}
