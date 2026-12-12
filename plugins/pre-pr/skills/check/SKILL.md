@@ -10,7 +10,7 @@ Verify the change on this branch before a PR. Focus: $ARGUMENTS
 
 ## 1. Classify the change
 
-1. Find the base: the argument if it names a branch, else `main` or `master` (`git merge-base HEAD origin/<base>`).
+1. Find the base: the argument if it names a branch, else `main` or `master`. Resolve it as given if that ref exists (`git rev-parse --verify <base>`), else try `origin/<base>`, then `git merge-base HEAD <resolved ref>`.
 2. List the changed files with `git diff --name-only <base>...HEAD`.
 3. Sort them:
    - **Backend**: servers, handlers, services, DB code and migrations, protos, workers, API schemas
@@ -19,9 +19,9 @@ Verify the change on this branch before a PR. Focus: $ARGUMENTS
 
 ## 2. Verify
 
-- Backend changed: follow the `backend` skill in this plugin. If you cannot load it, apply its rules: local or Docker DB only, call every changed endpoint with curl or grpcurl, cover validation, auth, not-found, conflicts, idempotency, lists, limits, dependency failures, and side effects.
-- Frontend changed: follow the `frontend` skill in this plugin. If you cannot load it, apply its rules: run build, lint, format check, type check, React Doctor, and tests if the project has them, then run the app, drive it in a real browser, cover data states, API errors, forms, repeated actions, auth, three viewport widths, keyboard use, and console errors.
-- Both changed: do the backend first, keep it running, then point the frontend at it and test the flows end to end. Also check that the frontend handles the new backend errors and response shapes.
+- Backend changed: follow the `backend` skill in this plugin. If you cannot load it, apply its rules: local or Docker DB only, call every changed endpoint with curl or grpcurl, cover validation, auth, not-found, conflicts, idempotency, lists, limits, dependency failures, and side effects. After each write, query the DB directly to confirm the state, and check the service log for errors. Stop and remove only the containers and processes you started.
+- Frontend changed: follow the `frontend` skill in this plugin. If you cannot load it, apply its rules: run build, lint, format check, type check, React Doctor, and tests if the project has them, then run the app against a local or mocked backend (never send test writes to staging or production), use test accounts only, drive it in a real browser, cover data states, API errors, forms, repeated actions, auth, three viewport widths, keyboard use, and console errors. Stop the app server and anything else you started before the report.
+- Both changed: do the backend first but skip its cleanup step and keep it running. Point the frontend at it and test the flows end to end. Also check that the frontend handles the new backend errors and response shapes. When the frontend and end-to-end cases are done, stop the backend and remove the containers and volumes this run started.
 
 Write the case list before testing. Do not stop at the happy path.
 

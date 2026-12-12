@@ -19,14 +19,14 @@ Prove it works by running it. Reading the code is not verification. Every claim 
 
 ## 1. Scope the change
 
-1. Find the base: the argument if it names a branch, else `main` or `master` (`git merge-base HEAD origin/<base>`).
+1. Find the base: the argument if it names a branch, else `main` or `master`. Resolve it as given if that ref exists (`git rev-parse --verify <base>`), else try `origin/<base>`, then `git merge-base HEAD <resolved ref>`.
 2. Read `git diff <base>...HEAD` and the changed files in full.
 3. List every changed entry point: HTTP routes, gRPC methods, GraphQL resolvers, jobs, consumers, CLI commands, migrations. Include unchanged endpoints whose behavior changes because of shared code you changed.
 
 ## 2. Bring up dependencies
 
 1. Look for how the project runs locally, in this order: `docker-compose*.yml` / `compose*.yaml`, `Makefile` / `justfile` / `Taskfile`, `package.json` scripts, README or CONTRIBUTING, `.env.example`.
-2. Start the database and other dependencies (cache, queue) with the project's own setup. If there is none, start a throwaway container, e.g. `docker run -d --rm --name prepr-postgres -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:16`, using a free port.
+2. Start the database and other dependencies (cache, queue) with the project's own setup. If there is none, start a throwaway container, e.g. `docker run -d --rm --name prepr-postgres -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:16`, using a free port. Always bind published ports to `127.0.0.1` so the DB is not reachable from the network.
 3. Wait until it is healthy (`pg_isready`, `mysqladmin ping`, `redis-cli ping`, or the compose healthcheck). Do not use fixed sleeps when a readiness check exists.
 4. Run migrations, then seed the minimum data the cases need. Note what you seeded.
 5. If a migration changed, also check that it applies to a fresh DB and, if the project supports it, that it rolls back.

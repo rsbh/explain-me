@@ -20,7 +20,7 @@ Prove it works in a real browser. Type checks and unit tests are not enough. Eve
 
 ## 1. Scope the change
 
-1. Find the base: the argument if it names a branch, else `main` or `master` (`git merge-base HEAD origin/<base>`).
+1. Find the base: the argument if it names a branch, else `main` or `master`. Resolve it as given if that ref exists (`git rev-parse --verify <base>`), else try `origin/<base>`, then `git merge-base HEAD <resolved ref>`.
 2. Read `git diff <base>...HEAD` and the changed files in full.
 3. List every affected route, page, component, and user flow. Include screens that use a changed shared component, hook, store, or style.
 
@@ -33,7 +33,7 @@ Prove it works in a real browser. Type checks and unit tests are not enough. Eve
 
 ## 3. Run static checks
 
-Run each check the project has. Prefer the project's own script (`package.json` scripts, `Makefile`), run with the project's package manager (look at the lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`). When there is no script, call the tool with `npx`, which uses the project's installed version.
+Run each check the project has. Prefer the project's own script (`package.json` scripts, `Makefile`), run with the project's package manager (look at the lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`). When there is no script, call the tool with `npx`, which uses the project's installed version. Exception: in a Yarn PnP project (a `.pnp.cjs` file, no `node_modules`), `npx` cannot find installed tools, so use `yarn exec <tool>` instead.
 
 | Check | Look for | Run |
 |---|---|---|
@@ -53,7 +53,7 @@ Run each check the project has. Prefer the project's own script (`package.json` 
 
 Use the first one available:
 1. A browser automation tool in this session (e.g. Claude in Chrome, a built-in browser, a Playwright MCP server). Open a new tab; do not take over the user's existing tabs.
-2. Playwright from the command line: write a short script in a temp directory, not in the repo, and run it with `npx playwright`. Take screenshots to files and read them.
+2. Playwright as a library: make a temp directory outside the repo, install it there (`npm init -y && npm i playwright && npx playwright install chromium`), write a short script that imports `playwright`, and run it with `node script.mjs`. (`npx playwright` runs the test runner, not a script.) Save screenshots outside the repo and read them.
 
 If none works, stop and say so. Do not report the UI as verified without a browser.
 
