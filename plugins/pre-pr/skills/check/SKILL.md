@@ -20,7 +20,7 @@ Verify the change on this branch before a PR. Focus: $ARGUMENTS
 ## 2. Verify
 
 - Backend changed: follow the `backend` skill in this plugin. If you cannot load it, apply its rules: local or Docker DB only, call every changed endpoint with curl or grpcurl, cover validation, auth, not-found, conflicts, idempotency, lists, limits, dependency failures, and side effects.
-- Frontend changed: follow the `frontend` skill in this plugin. If you cannot load it, apply its rules: run the app, drive it in a real browser, cover data states, API errors, forms, repeated actions, auth, three viewport widths, keyboard use, and console errors.
+- Frontend changed: follow the `frontend` skill in this plugin. If you cannot load it, apply its rules: run build, lint, format check, type check, React Doctor, and tests if the project has them, then run the app, drive it in a real browser, cover data states, API errors, forms, repeated actions, auth, three viewport widths, keyboard use, and console errors.
 - Both changed: do the backend first, keep it running, then point the frontend at it and test the flows end to end. Also check that the frontend handles the new backend errors and response shapes.
 
 Write the case list before testing. Do not stop at the happy path.

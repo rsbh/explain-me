@@ -8,7 +8,7 @@ Works with Claude Code and OpenAI Codex.
 |---|---|
 | `check` | Detects backend/frontend changes on the branch and runs the matching checks. Tests end to end when both changed. |
 | `backend` | Runs the DB in Docker or locally, starts the service, and calls every changed endpoint with `curl` or `grpcurl`. |
-| `frontend` | Runs the app and drives every changed screen in a real browser. |
+| `frontend` | Runs build, lint, format check, `tsc`, React Doctor, and tests if the project has them, then drives every changed screen in a real browser. |
 
 Each run ends with a verdict (`Ready for PR`, `Ready with notes`, `Not ready`) and a table of cases with the result of each.
 

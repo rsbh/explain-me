@@ -28,10 +28,28 @@ Prove it works in a real browser. Type checks and unit tests are not enough. Eve
 
 1. Find how the project runs (`package.json` scripts, README, `.env.example`). Install dependencies if needed.
 2. If it needs a backend, start it locally (the `backend` skill's setup applies) or use the project's mocks (MSW, fixtures, Storybook).
-3. Start the dev server in the background, logging to a file. Wait until the URL responds.
-4. Run the existing lint, type check, and tests for the changed code. Note pass/fail.
+3. Run the static checks (next section) before opening the browser.
+4. Start the dev server in the background, logging to a file. Wait until the URL responds.
 
-## 3. Pick the browser
+## 3. Run static checks
+
+Run each check the project has. Prefer the project's own script (`package.json` scripts, `Makefile`) over calling the tool directly, and use the project's package manager (look at the lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`).
+
+| Check | Look for | Run |
+|---|---|---|
+| Build | a `build` script | the production build. Note new warnings, e.g. bundle size. |
+| Lint | `lint` script, ESLint, Biome, or oxlint config | lint without `--fix` |
+| Format | `format:check` script, Prettier or Biome config | check mode only: `prettier --check .`, `biome format .` (no `--write`) |
+| Types | `typecheck` / `tsc` script, or a `tsconfig.json` | `tsc --noEmit` (`vue-tsc --noEmit` / `svelte-check` for Vue or Svelte) |
+| React Doctor | a React project (`react` in dependencies) | the project's `react-doctor` script if any, else `npx -y react-doctor@latest .`. Report its score and the issues in changed files. |
+| Tests | `test` script | the tests for the changed code, in CI mode (no watch) |
+
+- A check is available when the project has its config, script, or dependency. Skip a check that is not, and list it under Not tested. Do not add new tools or config to the repo.
+- Never run a fixing variant (`--fix`, `--write`). Report what would change instead.
+- Separate new problems in files this branch changed from problems that were already there on the base branch.
+- If the build or type check fails, report it and stop before browser testing unless the dev server still runs.
+
+## 4. Pick the browser
 
 Use the first one available:
 1. A browser automation tool in this session (e.g. Claude in Chrome, a built-in browser, a Playwright MCP server). Open a new tab; do not take over the user's existing tabs.
@@ -39,7 +57,7 @@ Use the first one available:
 
 If none works, stop and say so. Do not report the UI as verified without a browser.
 
-## 4. Write the case list before testing
+## 5. Write the case list before testing
 
 For each affected screen or flow, write the cases first, then run them. Cover every row that applies:
 
@@ -58,11 +76,11 @@ For each affected screen or flow, write the cases first, then run them. Cover ev
 
 To force error and edge states, use the project's mocks, route interception (`page.route` in Playwright), the browser's offline mode, or seeded data. Say which you used.
 
-## 5. Check each case
+## 6. Check each case
 
 For every case: do the steps, take a screenshot, read the console, and check the network requests the change makes (URL, method, payload, status). Compare against what the code and the PR intent say should happen.
 
-## 6. Capture evidence for reviewers
+## 7. Capture evidence for reviewers
 
 Reviewers must be able to see the change without running it.
 
@@ -75,7 +93,7 @@ Reviewers must be able to see the change without running it.
 
 If a PR already exists for this branch (`gh pr view`), ask before editing its description.
 
-## 7. Clean up
+## 8. Clean up
 
 Stop the dev server and anything else you started. Close the tabs you opened. Delete temp scripts. Keep the evidence folder and tell the user its path.
 
@@ -86,10 +104,10 @@ Start with one line: `Ready for PR`, `Ready with notes`, or `Not ready`.
 Then:
 
 1. **Setup**: how the app and backend were run, and which browser tool was used
-2. **Checks**: lint, type check, and test results
+2. **Static checks**: a table of build, lint, format, types, React Doctor, and tests with ✅ / ❌ / skipped, and the errors in changed files
 3. **Cases**: a table with `#`, `Screen`, `Case`, `Expected`, `Actual`, `Result` (✅ / ❌ / ⚠️). Reference the screenshot for every ❌ and ⚠️.
 4. **Failures**: for each, the likely cause with `file:line` and a suggested fix
 5. **Not tested**: anything you could not run, and why
-6. **Evidence**: the folder path, and the `## Screenshots` and `## How to verify` sections from step 6
+6. **Evidence**: the folder path, and the `## Screenshots` and `## How to verify` sections from step 7
 
 Keep it short.
