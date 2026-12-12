@@ -12,6 +12,10 @@ Works with Claude Code and OpenAI Codex.
 
 Each run ends with a verdict (`Ready for PR`, `Ready with notes`, `Not ready`) and a table of cases with the result of each.
 
+It also writes sections to paste into the PR description, so reviewers can check the change without rerunning it:
+- **Backend**: `## How to verify` with setup commands and copy-pasteable `curl`/`grpcurl` calls, each with its expected status and response.
+- **Frontend**: `## Screenshots` with captioned screenshots, before/after pairs, and GIF or video recordings of multi-step flows. Files are saved outside the repo; drag them into the PR description to upload.
+
 **Safety:** it uses only local or Docker databases and local dev servers, cleans up only what it started, and does not change your code unless you ask.
 
 ## Claude Code

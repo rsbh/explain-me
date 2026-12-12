@@ -62,9 +62,22 @@ To force error and edge states, use the project's mocks, route interception (`pa
 
 For every case: do the steps, take a screenshot, read the console, and check the network requests the change makes (URL, method, payload, status). Compare against what the code and the PR intent say should happen.
 
-## 6. Clean up
+## 6. Capture evidence for reviewers
 
-Stop the dev server and anything else you started. Close the tabs you opened. Delete temp scripts.
+Reviewers must be able to see the change without running it.
+
+1. Save evidence to a folder outside the repo, e.g. `$TMPDIR/pre-pr-<branch>/`. Do not commit images or videos to the repo unless the user asks.
+2. **Screenshots**: one per changed screen and per important state (happy path, empty, error, validation, mobile width). Name them by case: `01-checkout-happy.png`, `04-checkout-card-declined.png`, `07-checkout-mobile.png`.
+3. **Before and after**: if the change alters existing UI, also capture the same screen on the base branch (or the deployed version), and pair them.
+4. **Recording**: for any flow with more than one step, animation, or interaction (drag, hover, transitions), record it: a GIF with the browser tool's recorder if it has one, or a Playwright video (`recordVideo` in the browser context, saved as `.webm`). Keep each under about 30 seconds and 10 MB.
+5. Write a `## Screenshots` section, ready to paste into the PR description: a short caption per file, before/after pairs side by side in a table, and the file path to drag in. GitHub uploads images and videos (`.png`, `.gif`, `.mp4`, `.webm`) dropped into the PR description box. `gh` cannot attach them, so tell the user to drag the files in.
+6. Add a short `## How to verify` with the commands to run the app and the steps to reproduce each case by hand.
+
+If a PR already exists for this branch (`gh pr view`), ask before editing its description.
+
+## 7. Clean up
+
+Stop the dev server and anything else you started. Close the tabs you opened. Delete temp scripts. Keep the evidence folder and tell the user its path.
 
 ## Report
 
@@ -77,5 +90,6 @@ Then:
 3. **Cases**: a table with `#`, `Screen`, `Case`, `Expected`, `Actual`, `Result` (✅ / ❌ / ⚠️). Reference the screenshot for every ❌ and ⚠️.
 4. **Failures**: for each, the likely cause with `file:line` and a suggested fix
 5. **Not tested**: anything you could not run, and why
+6. **Evidence**: the folder path, and the `## Screenshots` and `## How to verify` sections from step 6
 
 Keep it short.

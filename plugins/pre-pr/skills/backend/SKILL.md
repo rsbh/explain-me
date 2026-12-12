@@ -66,7 +66,18 @@ After each write, query the DB directly (`psql`, `mysql`, `mongosh`, …) to con
 
 If a tool is missing (`grpcurl`, a DB client), say so and suggest the install command. Do not skip the cases silently.
 
-## 6. Clean up
+## 6. Write the reviewer section
+
+Write a `## How to verify` section, ready to paste into the PR description, so a reviewer can rerun the checks without reading this session:
+
+1. **Setup**: the exact commands to start the DB, run migrations, seed data, and start the service, in order.
+2. **Requests**: one copy-pasteable `curl` or `grpcurl` command per case that matters: the happy path, every case that changed behavior, and the main error cases. Under each, the expected status (HTTP code or gRPC status) and a trimmed expected response.
+3. Make every command runnable as-is on a fresh checkout: `localhost` URLs, local ports, seeded IDs. Put tokens and secrets in env vars (`$TOKEN`), and say how to get them locally. Never paste a real secret.
+4. Use a `bash` code block per step. Keep it to the cases a reviewer needs, not the full matrix.
+
+If a PR already exists for this branch (`gh pr view`), ask before editing its description. Otherwise give the section in the report for the user to paste.
+
+## 7. Clean up
 
 Stop the service and remove the containers and volumes you started. Leave anything that was already running alone.
 
@@ -81,5 +92,6 @@ Then:
 3. **Cases**: a table with `#`, `Entry point`, `Case`, `Expected`, `Actual`, `Result` (✅ / ❌ / ⚠️). Put the exact command and trimmed output for every ❌ and ⚠️ under the table.
 4. **Failures**: for each, the likely cause with `file:line` and a suggested fix
 5. **Not tested**: anything you could not run, and why
+6. **How to verify**: the reviewer section from step 6
 
 Keep it short. Do not paste full outputs for passing cases.

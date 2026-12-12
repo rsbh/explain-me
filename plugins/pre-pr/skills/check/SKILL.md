@@ -29,4 +29,11 @@ Write the case list before testing. Do not stop at the happy path.
 
 Start with one line: `Ready for PR`, `Ready with notes`, or `Not ready`.
 
-Then one section per area (Backend, Frontend, End to end), each with its setup, case table, failures with `file:line`, and what was not tested. Finish with any change that needs a note in the PR description, such as a migration, a new env var, or a breaking API change.
+Then one section per area (Backend, Frontend, End to end), each with its setup, case table, failures with `file:line`, and what was not tested.
+
+Finish with one block ready to paste into the PR description:
+- `## How to verify`: setup commands, then copy-pasteable `curl`/`grpcurl` commands with expected status and response for backend changes, and manual steps for frontend changes
+- `## Screenshots`: captioned screenshots, before/after pairs, and recordings for multi-step flows, with the evidence folder path so the user can drag the files into the PR
+- `## Notes`: migrations, new env vars, breaking API changes
+
+If a PR already exists for this branch, ask before editing its description.
