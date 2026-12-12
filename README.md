@@ -1,35 +1,19 @@
-# explain-me
+# rsbh/skills
 
-Explain codebases: data flow, architecture, files, functions/classes.
-Works with Claude Code and OpenAI Codex.
+A plugin marketplace for Claude Code and OpenAI Codex. Add it once, then install only the plugins you want.
 
-## Levels
+## Plugins
 
-Every skill takes an optional level. The default is `intermediate`.
-
-| Level | For someone who |
+| Plugin | What it does |
 |---|---|
-| `beginner` | knows nothing about the topic. Every term is defined. |
-| `intermediate` | knows similar things, e.g. knows Go or Java but not Rust. Compares to what they know. |
-| `advanced` | knows the topic or works on this code. Only the non-obvious parts. |
-
-Example: `/explain-me:fn parse_header beginner`
+| [explain-me](plugins/explain-me) | Explain data flow, architecture, files, and functions/classes in a codebase. |
 
 ## Claude Code
 
-Install:
 ```bash
-claude plugin marketplace add rsbh/explain-me
+claude plugin marketplace add rsbh/skills
 claude plugin install explain-me@rsbh
 ```
-
-Use:
-| Command | Explains |
-|---|---|
-| `/explain-me:flow <feature> [level]` | Data flow |
-| `/explain-me:arch [path] [level]` | Architecture |
-| `/explain-me:file <path> [level]` | A file, line by line |
-| `/explain-me:fn <name> [level]` | A function or class, line by line |
 
 Update:
 ```bash
@@ -39,27 +23,20 @@ claude plugin update explain-me@rsbh
 
 ## Codex
 
-Add the marketplace:
 ```bash
-codex plugin marketplace add rsbh/explain-me
+codex plugin marketplace add rsbh/skills
 ```
-Then install `explain-me` from the Plugins directory (ChatGPT desktop app, or `/plugins` in Codex if available).
-
-Use: `$flow <feature> [level]`, `$arch [path] [level]`, `$file <path> [level]`, `$fn <name> [level]`, or pick from `/skills`.
+Then install a plugin from the Plugins directory (ChatGPT desktop app, or `/plugins` in Codex if available).
 
 Update:
 ```bash
 codex plugin marketplace upgrade rsbh
 ```
 
-### Codex without the plugin
+## Adding a plugin
 
-Copy the skills directly:
-```bash
-git clone https://github.com/rsbh/explain-me /tmp/explain-me
-mkdir -p ~/.agents/skills
-cp -r /tmp/explain-me/skills/* ~/.agents/skills/
-```
+1. Create `plugins/<name>/` with `plugin.json` (Codex), `.claude-plugin/plugin.json` (Claude Code), and `skills/<skill>/SKILL.md`.
+2. Add an entry to `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
 
 ## License
 

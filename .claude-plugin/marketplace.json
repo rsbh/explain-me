@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "explain-me",
-      "source": "./",
+      "source": "./plugins/explain-me",
       "description": "Explain data flow, architecture, files, and functions/classes."
     }
   ]
