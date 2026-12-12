@@ -19,8 +19,8 @@ Prove it works by running it. Reading the code is not verification. Every claim 
 
 ## 1. Scope the change
 
-1. Find the base: the argument if it names a branch, else `main` or `master`. Resolve it as given if that ref exists (`git rev-parse --verify <base>`), else try `origin/<base>`, then `git merge-base HEAD <resolved ref>`.
-2. Read `git diff <base>...HEAD` and the changed files in full.
+1. Find the base: the argument if it names a branch, else the PR's target branch (`gh pr view --json baseRefName` if a PR exists), else `main` or `master`. Resolve it to a ref, preferring the remote so a stale local branch does not change the diff: run `git fetch origin <base>` if possible, use `origin/<base>` if it exists (`git rev-parse --verify`), else the local `<base>`. Call the result `<base-ref>`.
+2. Read `git diff <base-ref>...HEAD` and the changed files in full.
 3. List every changed entry point: HTTP routes, gRPC methods, GraphQL resolvers, jobs, consumers, CLI commands, migrations. Include unchanged endpoints whose behavior changes because of shared code you changed.
 
 ## 2. Bring up dependencies
