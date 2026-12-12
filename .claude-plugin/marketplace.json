@@ -10,6 +10,11 @@
       "name": "explain-me",
       "source": "./plugins/explain-me",
       "description": "Explain data flow, architecture, files, and functions/classes."
+    },
+    {
+      "name": "pre-pr",
+      "source": "./plugins/pre-pr",
+      "description": "Verify a change before a PR: local DB + curl/grpcurl for backend, real browser for frontend, edge cases included."
     }
   ]
 }

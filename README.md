@@ -7,12 +7,14 @@ A plugin marketplace for Claude Code and OpenAI Codex. Add it once, then install
 | Plugin | What it does |
 |---|---|
 | [explain-me](plugins/explain-me) | Explain data flow, architecture, files, and functions/classes in a codebase. |
+| [pre-pr](plugins/pre-pr) | Verify a change before a PR: local DB and curl/grpcurl for backend, a real browser for frontend, edge cases included. |
 
 ## Claude Code
 
 ```bash
 claude plugin marketplace add rsbh/skills
 claude plugin install explain-me@rsbh
+claude plugin install pre-pr@rsbh
 ```
 
 Update:
