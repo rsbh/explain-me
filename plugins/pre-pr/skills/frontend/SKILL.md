@@ -33,18 +33,18 @@ Prove it works in a real browser. Type checks and unit tests are not enough. Eve
 
 ## 3. Run static checks
 
-Run each check the project has. Prefer the project's own script (`package.json` scripts, `Makefile`) over calling the tool directly, and use the project's package manager (look at the lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`).
+Run each check the project has. Prefer the project's own script (`package.json` scripts, `Makefile`), run with the project's package manager (look at the lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `package-lock.json`). When there is no script, call the tool with `npx`, which uses the project's installed version.
 
 | Check | Look for | Run |
 |---|---|---|
 | Build | a `build` script | the production build. Note new warnings, e.g. bundle size. |
-| Lint | `lint` script, ESLint, Biome, or oxlint config | lint without `--fix` |
-| Format | `format:check` script, Prettier or Biome config | check mode only: `prettier --check .`, `biome format .` (no `--write`) |
-| Types | `typecheck` / `tsc` script, or a `tsconfig.json` | `tsc --noEmit` (`vue-tsc --noEmit` / `svelte-check` for Vue or Svelte) |
-| React Doctor | a React project (`react` in dependencies) | the project's `react-doctor` script if any, else `npx -y react-doctor@latest .`. Report its score and the issues in changed files. |
+| Lint | `lint` script, ESLint, Biome, or oxlint config | lint without `--fix`, e.g. `npx eslint .`, `npx biome lint .`, `npx oxlint` |
+| Format | `format:check` script, Prettier or Biome config | check mode only: `npx prettier --check .`, `npx biome format .` (no `--write`) |
+| Types | `typecheck` / `tsc` script, or a `tsconfig.json` | `npx tsc --noEmit` (`npx vue-tsc --noEmit` / `npx svelte-check` for Vue or Svelte) |
+| React Doctor | a React project (`react` in dependencies) | `npx -y react-doctor@latest .`, even if the project does not list it. Report its score and the issues in changed files. |
 | Tests | `test` script | the tests for the changed code, in CI mode (no watch) |
 
-- A check is available when the project has its config, script, or dependency. Skip a check that is not, and list it under Not tested. Do not add new tools or config to the repo.
+- A check is available when the project has its config, script, or dependency (React Doctor: any React project). Skip a check that is not, and list it under Not tested. Do not add new tools or config to the repo.
 - Never run a fixing variant (`--fix`, `--write`). Report what would change instead.
 - Separate new problems in files this branch changed from problems that were already there on the base branch.
 - If the build or type check fails, report it and stop before browser testing unless the dev server still runs.
